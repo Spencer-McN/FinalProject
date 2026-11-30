@@ -19,7 +19,10 @@ public class HardGameFactory extends GameFactory {
     @Override
     public List<PirateShip> createPirateShips() {
         List<PirateShip> pirates = new java.util.ArrayList<>();
-        //makes zero pirates for now
+        //make 4 range pirates
+        for(int i = 0; i < 4; i++) {
+            pirates.add(new PirateShip(map, rndOpenSpotSafe(), new RangeStrategy()));
+        }
         return pirates;
     }
 

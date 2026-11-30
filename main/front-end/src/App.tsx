@@ -197,6 +197,11 @@ class App extends React.Component<Props, State> {
       //if strategy is diagonal, show the colorful ship
       picture = <img src="/pship2.png" alt="pirate ship" title="pirate (diagonal)" />;
     } 
+    else if(pirateStrategy === 'range') 
+    {
+      //if strategy is diagonal, show the colorful ship
+      picture = <img src="/pship2.png" alt="pirate ship" title="pirate (range)" />;
+    } 
     else if (isBoss) 
     {
       //if it's the boss monster, show the boss saturated octopus image
