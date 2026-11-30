@@ -64,7 +64,17 @@ public class Game {
 
         //Game Factory to make everything
         //Abstract factory pattern to any game factory
-        GameFactory factory = new NormalGameFactory(map, ship, treasure);
+        GameFactory factory;
+        
+        //based on string for level, make that factory 
+        if(level != null && level.equals("hard"))
+        {
+            factory = new HardGameFactory(map, ship, treasure);
+        }
+        else {
+            factory = new NormalGameFactory(map, ship, treasure);
+        }
+        
         levelName = factory.getName();
 
         //use factory to create the pirate ships and boss monsters

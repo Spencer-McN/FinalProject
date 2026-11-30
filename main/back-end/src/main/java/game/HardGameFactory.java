@@ -27,8 +27,8 @@ public class HardGameFactory extends GameFactory {
     @Override
     public List<SeaMonster> createMonsters() {
         List<SeaMonster> monsters = new java.util.ArrayList<>();
-        // makes 15 monsters that will be sub monsters
-        for(int i = 0; i < 12; i++)
+        // makes 12 monsters that will be sub monsters
+        for(int i = 0; i < 25; i++)
         {
             monsters.add(new SeaMonster(rndOpenSpotSafe(), map, new StraightStrategy(), ship));
         }

@@ -30,6 +30,7 @@ interface GameState {
   boostsLeft: number;
   cannonsLeft: number;
   lastHit: Position | null;
+  level: string;
 }
 
 //make usable in other files

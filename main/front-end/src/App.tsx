@@ -40,9 +40,10 @@ class App extends React.Component<Props, State> {
    */
 
   //ask backend server for new game
-  newGame = async () => {
+  //takes a level as string now
+  newGame = async (level: string) => {
     //get new game from back end
-    const response = await fetch('/newgame');
+    const response = await fetch(`/newgame?level=${level}`);
     //redraw new game
     this.setState({ game: await response.json() });
   }
@@ -124,7 +125,7 @@ class App extends React.Component<Props, State> {
      * this function to be invoked twice. Use initialized to avoid that.
      */
     if (!this.initialized) {
-      this.newGame();
+      this.newGame('normal');
       this.initialized = true;
     }
 
@@ -271,14 +272,16 @@ class App extends React.Component<Props, State> {
         {game.gameOver && (
           <div id="gameover">
             <p>GAME OVER!</p>
-            <button onClick={this.newGame}>Restart</button>
+            <button onClick={() => this.newGame('normal')}>Play Normal</button>
+            <button onClick={() => this.newGame('hard')}>Play Hard</button>
           </div>
         )}
          {/*ui box that shows when you find the treasure */}
         {game.won && (
           <div id="gameover" className="win">
             <p>YOU WIN!</p>
-            <button onClick={this.newGame}>Play again</button>
+            <button onClick={() => this.newGame('normal')}>Play Normal</button>
+            <button onClick={() => this.newGame('hard')}>Play Hard</button>
           </div>
         )}
       </div>
