@@ -38,5 +38,15 @@ public abstract class GameFactory {
     public Point rndOpenSpotSafe() {
         return map.rndOpenSpot(startPlayer, SAFE_MAP + 1);
     }
-    
+
+    //way of abstracting which game factory is chosen
+    //they are only mentioned here 
+    public static GameFactory getFactory(String difficulty, OceanMap map, Ship ship, Point treasure) {
+        if(difficulty != null && difficulty.equalsIgnoreCase("hard")) {
+            return new HardGameFactory(map, ship, treasure);
+        }
+
+        //if 'hard' not specified, then make default normal game factory
+        return new NormalGameFactory(map, ship, treasure);
+    }
 }

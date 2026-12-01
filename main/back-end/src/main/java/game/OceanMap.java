@@ -94,6 +94,7 @@ public class OceanMap {
 				
 				//make sure it is also safe distance away
 				if(Math.abs(randomX - from.x) >= safeDistance && Math.abs(randomY - from.y) >= safeDistance) {
+					grid[randomX][randomY] = true;
 					return new Point(randomX, randomY);
 				}
 			}

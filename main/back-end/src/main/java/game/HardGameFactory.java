@@ -7,7 +7,7 @@ import game.BossMonster;
 import game.PirateShip;
 import game.StraightStrategy;
 
-//concrete class of a game factory to have a normal game made
+//concrete class of a game factory to have a hard game made
 public class HardGameFactory extends GameFactory {
 
     //constructor that just uses the parent class constructor to make it
@@ -26,11 +26,11 @@ public class HardGameFactory extends GameFactory {
         return pirates;
     }
 
-    //create monsters for normal game
+    //create monsters for hard game
     @Override
     public List<SeaMonster> createMonsters() {
         List<SeaMonster> monsters = new java.util.ArrayList<>();
-        // makes 12 monsters that will be sub monsters
+        // makes 25 monsters that will be sub monsters
         for(int i = 0; i < 25; i++)
         {
             monsters.add(new SeaMonster(rndOpenSpotSafe(), map, new StraightStrategy(), ship));

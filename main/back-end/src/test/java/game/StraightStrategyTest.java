@@ -38,6 +38,58 @@ public class StraightStrategyTest {
 
     }
 
+
+    //test left movement
+    @Test
+    public void testLeftMovement() {
+
+        //pick choice for random movement so can be tested
+        strategy.randomChoice = 1;
+        //starting point for pirate
+        Point pirate = new Point(10, 10);
+
+        //move toward ship tochange the pirate point
+        strategy.moveUnit(pirate, new Point(5, 10), map);
+
+        //it should have moved one square left
+        assertEquals(new Point(9,10), pirate);
+
+    }
+
+    //test up movement
+    @Test
+    public void testUpMovement() {
+
+        //pick choice for random movement so can be tested
+        strategy.randomChoice = 1;
+        //starting point for pirate
+        Point pirate = new Point(10, 10);
+
+        //move toward ship tochange the pirate point
+        strategy.moveUnit(pirate, new Point(10, 5), map);
+
+        //it should have moved one square up
+        assertEquals(new Point(10,9), pirate);
+
+    }
+
+    //test down movement
+     @Test
+    public void testDownMovement() {
+
+        //pick choice for random movement so can be tested
+        strategy.randomChoice = 1;
+        //starting point for pirate
+        Point pirate = new Point(10, 10);
+
+        //move toward ship to change the pirate point
+        strategy.moveUnit(pirate, new Point(10, 15), map);
+
+        //it should have moved one square down
+        assertEquals(new Point(10,11), pirate);
+
+    }
+
     @Test
     public void testCanGetAroundIsland()
     {
@@ -57,6 +109,31 @@ public class StraightStrategyTest {
     }
 
 
+    //testing that strategy pattern lets you swap strategy at runtime
+    @Test
+    public void testStrategyCanBeChanged() {
+         strategy.randomChoice = 1;
+
+        //make ship
+        Ship ship = new Ship();
+        //make pirate
+        PirateShip pirate = new PirateShip(map, new Point(10, 10), strategy);
+        //add pirate as an observer
+        ship.addObserver(pirate);
+
+        //ship moves so pirate moves right one cell
+        ship.update();
+        
+        //change the strategy for pirate
+        pirate.setStrategy(new DiagonalStrategy());
+
+        //test its strategy is set
+        assertEquals("diagonal", pirate.getStrategy().getName());
+
+        //test movement is now diagonal
+        ship.update();
+        assertEquals(new Point(12,11), pirate.getShipLocation());
+    }
 }
 
 
